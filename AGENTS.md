@@ -1,5 +1,14 @@
 # AgentOS — Repository Engineering Contract
 
+## P0 — Mandatory post-Railway-cost incident correction (2026-12-01)
+
+Founder authority: [canonical incident policy and CF-01–CF-13](https://github.com/Noetfield-Systems/sina_founder_os/blob/main/portfolio/noetfield-2027/14-CLOUD-ECONOMICS-INCIDENT-2026-12-01.json), merged Founder OS PR #636. Always-available production cloud and maximum useful execution capacity per total dollar are mandatory. Never park required services with inert images to reduce cost. Reuse when beneficial, not as a veto on justified parallel engineering, independent runtimes, new capacity or redundancy. Preserve authority, venture data boundaries and customer commitments.
+
+**Repository responsibility:** CF-04 / CF-07: restore and commission the actual owned Paperclip derivative and native teams, not legacy image or mock registry. Prove durable cloud work admission, independent overlapping execution, least-cost eligible capacity and recovery. Keep needed worker capacity ready; scale idle workers only with verified wake/replay semantics. Specialized parallel teams, runtimes and failover are permitted. No laptop dependency or heartbeat-only success.
+
+Register actual cost, quality, runtime and outcome receipts against the canonical work packages. Registration is not proof of delivery.
+
+
 Read this before editing, migrating or deploying Noetfield AgentOS.
 
 ## P0 — Alternative-First Execution Law (mandatory for every native agent)
