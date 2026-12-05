@@ -32,24 +32,48 @@ jobs:
             exit 1
           fi
           source_auth="$(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          echo "::add-mask::$source_auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${source_auth}" \
             clone --single-branch --no-tags \
             --branch noetfield-agentos/full-history-premium-v1 \
             https://github.com/Noetfield-Systems/sina_founder_os.git owned-source
 
           cd owned-source
-          test -f LICENSE && test -f pnpm-lock.yaml && test -d server && test -d ui && test -d packages && test -d cli
+          for file in LICENSE pnpm-lock.yaml; do test -f "$file"; done
+          for dir in server ui packages cli; do test -d "$dir"; done
           test -f noetfield/source-attestation.json
           test -f ui/src/noetfield/venture-team-presets.ts
-          echo "Source tip: $(git rev-parse HEAD)"
-          echo "Reachable source commits: $(git rev-list --count HEAD)"
+          source_tip="$(git rev-parse HEAD)"
+          source_tree="$(git rev-parse HEAD^{tree})"
+          source_count="$(git rev-list --count HEAD)"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git fsck --connectivity-only --no-dangling HEAD
+          # Do not publish the source or any private evidence if visibility changed.
+          test "$(GH_TOKEN="$DEST_TOKEN" gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = true
+          echo "Source tip: $source_tip"
+          echo "Reachable source commits: $source_count"
 
           dest_auth="$(printf 'x-access-token:%s' "$DEST_TOKEN" | base64 -w0)"
+          echo "::add-mask::$dest_auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${dest_auth}" \
             push https://github.com/Noetfield-Systems/AgentOS.git \
             HEAD:refs/heads/import/full-history-premium-v1
 
-          echo "Owned full-fork import branch created. Existing Railway service untouched."
+          # A fresh destination clone, not the source working tree, proves the
+          # exact commit, tree and complete reachable history survived transport.
+          test "$(GH_TOKEN="$DEST_TOKEN" gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = true
+          cd ..
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${dest_auth}" \
+            clone --single-branch --no-tags --branch import/full-history-premium-v1 \
+            https://github.com/Noetfield-Systems/AgentOS.git imported-source
+          cd imported-source
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git rev-parse HEAD)" = "$source_tip"
+          test "$(git rev-parse HEAD^{tree})" = "$source_tree"
+          test "$(git rev-list --count HEAD)" = "$source_count"
+          git fsck --connectivity-only --no-dangling HEAD
+          echo "Exact source commit, tree and reachable history verified from destination."
+          echo "Existing Railway service untouched."
       - name: Read back imported branch
         env:
           GH_TOKEN: ${{ github.token }}
