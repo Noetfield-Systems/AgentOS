@@ -1,0 +1,36 @@
+name: Import complete public Paperclip source
+on:
+  push:
+    branches: [import/public-paperclip-source]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Import pinned public MIT upstream with full reachable history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-single-branch https://github.com/paperclipai/paperclip.git source
+          cd source
+          git checkout --detach 56b3899af61ab7608d97c7afd307682e40d371e5
+          test "$(git rev-parse HEAD^{tree})" = cb9a67ed8899b782ccfeabbb9847d9e706e94131
+          test "$(git rev-parse --is-shallow-repository)" = false
+          for path in ui server packages cli docs doc LICENSE pnpm-lock.yaml Dockerfile; do test -e "$path"; done
+          count=$(git rev-list --count HEAD)
+          git fsck --connectivity-only --no-dangling HEAD
+          gh auth setup-git
+          git push "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/upstream/paperclip-complete
+          cd ..
+          git clone --single-branch --branch upstream/paperclip-complete "https://github.com/$GITHUB_REPOSITORY.git" readback
+          cd readback
+          test "$(git rev-parse HEAD)" = 56b3899af61ab7608d97c7afd307682e40d371e5
+          test "$(git rev-parse HEAD^{tree})" = cb9a67ed8899b782ccfeabbb9847d9e706e94131
+          test "$(git rev-list --count HEAD)" = "$count"
+          git fsck --connectivity-only --no-dangling HEAD
+          echo "Exact public source tree and reachable history verified"
