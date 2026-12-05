@@ -39,7 +39,8 @@ jobs:
             https://github.com/Noetfield-Systems/sina_founder_os.git owned-source
 
           cd owned-source
-          test -f LICENSE && test -f pnpm-lock.yaml && test -d server && test -d ui && test -d packages && test -d cli
+          for file in LICENSE pnpm-lock.yaml; do test -f "$file"; done
+          for dir in server ui packages cli; do test -d "$dir"; done
           test -f noetfield/source-attestation.json
           test -f ui/src/noetfield/venture-team-presets.ts
           source_tip="$(git rev-parse HEAD)"
