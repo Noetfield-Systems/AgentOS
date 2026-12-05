@@ -1,7 +1,8 @@
 name: Import complete public Paperclip source
 on:
   push:
-    branches: [import/public-paperclip-source]
+    branches: [main, import/public-paperclip-source]
+    paths: [.github/workflows/import-public-paperclip.yml]
   workflow_dispatch:
 permissions:
   contents: write
