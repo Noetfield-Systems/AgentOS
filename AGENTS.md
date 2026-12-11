@@ -1,3 +1,8 @@
+# P0 — Noetfield Strategic Alignment Directive v1.0 (2026-12-10)
+Apply the corporate [Strategic Alignment Directive](STRATEGIC_DIRECTIVE.md) when work touches Noetfield positioning, shared infrastructure, portfolio priorities, commercial execution, capital/revenue discipline, or applicable cross-company strategy. Apply product-specific provisions only where relevant to this product's actual market and approved scope. Preserve this venture's independent identity, authority, customer data, credentials, treasury, and legal boundaries. Do not treat corporate strategy as permission for cross-venture access or scope changes. PQC is a corporate/appropriate financial-infrastructure roadmap, not a blanket requirement for every product. Evidence verifies outcomes; it is not an artificial authorization barrier. Keep claims precise and distinguish investor-stated commitments from signed/funded capital.
+
+---
+
 # AgentOS — Repository Engineering Contract
 
 ## P0 — Mandatory post-Railway-cost incident correction (2026-12-01)
