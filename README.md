@@ -44,3 +44,11 @@ Keep task statuses separate: `SOURCE_IMPORTED`, `OVERLAY_TESTED`, `CANARY_DEPLOY
 **Keep the current Railway service and persistent volume.** Existing AgentOS canary: https://noetfield-agentos-canary-staging.up.railway.app . Only switch its GitHub source to this repository after a complete source import, lockfile/build/test checks, and successful healthcheck on the candidate commit. Never point that running service at this currently incomplete repository.
 
 The mapping, verification contracts, and cutover runbook are in `docs/`. These declarations are operational references; the live configuration reported by Railway remains authoritative.
+
+
+## P0 — Cloudflare-primary infrastructure placement (Founder decision 2026-12-12)
+**Cloudflare is Noetfield's primary central infrastructure and default runtime for compatible new workloads. Railway is not central, co-equal or default, and is not the destination for new workloads.** Before infrastructure, architecture, deployment, provisioning, hosting, database, scheduler, queue, agent-worker, gateway, migration or cloud-cost work, read the [canonical law](https://github.com/Noetfield-Systems/sina-governance-SSOT/blob/main/SG-Canonical-Library/noetfield-library/P0-DOCTRINE/CLOUDFLARE_PRIMARY_INFRASTRUCTURE_LAW_v1.md) and [machine-readable contract](https://github.com/Noetfield-Systems/sina-governance-SSOT/blob/main/SG-Canonical-Library/noetfield-library/P0-DOCTRINE/CLOUDFLARE_PRIMARY_INFRASTRUCTURE_POLICY_v1.json). Reuse existing Cloudflare account/resources and Founder OS credential/deployment discovery. Do not create Railway infrastructure by habit, template or promise to migrate later. Preserve existing customer/data/payment paths until verified source-owned migration, data parity, authenticated E2E, recovery and rollback. Railway is legacy/provider facts or workload-specific documented exception only. This decision is settled; do not ask Founder to reconfirm.
+
+
+### Deployment placement clarification
+Any existing Railway canary/service reference is a legacy/current-state footprint only. It does not authorize new Railway services or make Railway the AgentOS default runtime. Compatible new runtime work defaults to the existing Cloudflare platform and Founder OS release path. Preserve current AgentOS data and volumes until a complete Cloudflare parity and rollback receipt exists.
