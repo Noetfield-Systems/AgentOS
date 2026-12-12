@@ -53,7 +53,7 @@ For any blocker, assign an owner, deadline and next concrete action; retry rever
 Never manufacture successful task logs, user accounts, tokens, transactions, signatures, payment receipts or production URLs.
 
 ## Scope boundaries
-- Reuse Railway service `noetfield-agentos-canary` in existing `noetfield-agent-workforce` staging environment, existing PostgreSQL and persistent `/paperclip` volume. Keep original Paperclip image as separate legacy footprint until cutover is tested; no duplicate project or extra DB.
+- Preserve the documented legacy Railway service `noetfield-agentos-canary` in existing `noetfield-agent-workforce` staging, its existing PostgreSQL and persistent `/paperclip` volume only until a source-owned Cloudflare cutover is independently verified. This is not permission to create or expand Railway infrastructure. Do not create a duplicate project or extra DB.
 - Do **not** repoint canary to this repository before a complete source import and build.
 - Do not copy secrets, PostgreSQL data, agent prompts containing private user material or volume backups into Git.
 - Protect company/venture tenant boundaries, role scopes, credential isolation and legitimate payment/settlement controls.
@@ -64,7 +64,7 @@ Never manufacture successful task logs, user accounts, tokens, transactions, sig
 - Full source tree and preserved MIT license/attribution, with history integrity recorded.
 - `pnpm install --frozen-lockfile`, UI/server builds, adapter regression, tenant isolation and native owner login tests.
 - Authenticated company and Issue create/readback, model/runner heartbeat, one bounded **real** WorkPacket, receipt linked to exactly one issue.
-- GitHub CI and Railway live status verified after deployment, with rollback checkpoint.
+- GitHub CI and Cloudflare live status verified after deployment, with rollback checkpoint. Check the existing Railway canary only as legacy state while cutover remains pending; do not treat Railway as the default deployment target.
 - Clear `CURRENT`/ `MISSING` register on all platform claims; integrate one piece at a time rather than displacing other repo owners.
 
 ## Permanent instruction
