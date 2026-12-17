@@ -1,3 +1,13 @@
+# P0 — Mandatory Noetfield Operating Atlas preflight (Founder decision 2026-12-17)
+
+Before any task that touches portfolio direction, architecture, infrastructure, database, migration, deployment, cross-company integration, agent workforce, or a Founder decision, start at the central [Operating Atlas Agent Entry Point](https://github.com/Noetfield-Systems/sina_founder_os/blob/main/architecture/OPERATING-ATLAS/AGENT-ENTRYPOINT.md) and read the [current-state registry](https://github.com/Noetfield-Systems/sina_founder_os/blob/main/architecture/OPERATING-ATLAS/registry.json). Resolve the task domain, current authoritative source, latest applicable announcement, effective decision, freshness and supersession before searching history or acting.
+
+Do not broadly rediscover old repository states, revive retired/superseded resources, or repeat closed investigations as current blockers. Read only task-relevant current sources and continue in this repository's existing owner/runtime. The Atlas is a navigation and current-state index, not a replacement for this repository's SSOT, local data ownership, Company OS, Agent Fabric, Governor, scheduler or memory. Preserve this system's existing independent identity and boundaries.
+
+For any material change, publish an append-only announcement and update the central Atlas registry through the existing authorized source-owner workflow. Include Atlas revision, decision IDs, source revisions and announcements checked in the task receipt. Documentation-only evidence must not be described as provider/runtime verification. No new approval gate.
+
+---
+
 # P0 — Noetfield Strategic Alignment Directive v1.0 (2026-12-10)
 Apply the corporate [Strategic Alignment Directive](STRATEGIC_DIRECTIVE.md) when work touches Noetfield positioning, shared infrastructure, portfolio priorities, commercial execution, capital/revenue discipline, or applicable cross-company strategy. Apply product-specific provisions only where relevant to this product's actual market and approved scope. Preserve this venture's independent identity, authority, customer data, credentials, treasury, and legal boundaries. Do not treat corporate strategy as permission for cross-venture access or scope changes. PQC is a corporate/appropriate financial-infrastructure roadmap, not a blanket requirement for every product. Evidence verifies outcomes; it is not an artificial authorization barrier. Keep claims precise and distinguish investor-stated commitments from signed/funded capital.
 
