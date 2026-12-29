@@ -25,5 +25,8 @@ jobs:
               assert Path(path).exists(), path
           print('Source metadata and contracts verified; this does NOT imply full app imported')
           PY
-      - name: Run zero-secret authorized issue bridge regression tests
-        run: python -m unittest discover -s tests -p 'test_paperclip_authorized_bridge.py' -v
+      - name: Existing issue bridge and actual local governed Git/independent Ed25519 receipt tests
+        run: |
+          openssl version
+          git --version
+          python -m unittest discover -s tests -v
