@@ -6,6 +6,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: import-owned-full-source
+  cancel-in-progress: false
 jobs:
   import-full-fork:
     runs-on: ubuntu-latest
