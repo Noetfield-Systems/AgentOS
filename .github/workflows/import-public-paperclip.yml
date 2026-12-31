@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: import-public-source-${{ github.ref }}
+  group: import-public-source
   cancel-in-progress: false
 jobs:
   mirror:
