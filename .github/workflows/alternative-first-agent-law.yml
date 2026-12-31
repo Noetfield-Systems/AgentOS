@@ -13,9 +13,13 @@ on:
       - .cursor/rules/010-execution-first-alternatives.mdc
       - scripts/verify_execution_first_law.py
       - .github/workflows/alternative-first-agent-law.yml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
