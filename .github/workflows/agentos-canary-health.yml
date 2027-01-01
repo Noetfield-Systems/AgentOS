@@ -5,8 +5,6 @@ on:
     paths:
       - '.github/workflows/agentos-canary-health.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '17 */6 * * *'
 permissions:
   contents: read
 jobs:
