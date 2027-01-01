@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: import-public-source
+  cancel-in-progress: false
 jobs:
   mirror:
     runs-on: ubuntu-latest

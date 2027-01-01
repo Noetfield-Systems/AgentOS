@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: agentos-canary-health
+  cancel-in-progress: false
 jobs:
   live-canary-health:
     runs-on: ubuntu-latest
